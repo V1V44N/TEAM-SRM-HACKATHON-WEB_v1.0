@@ -2,17 +2,52 @@ import React, { useState, useEffect } from "react";
 import logoImage from "../../assets/images/hack-logo.png";
 
 const Navbar = () => {
-  const [activeSection, setActiveSection] = useState("domains");
+  const [activeSection, setActiveSection] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const updateActiveSection = () => {
       setScrolled(window.scrollY > 20);
+
+      const viewportHeight = window.innerHeight;
+      const sections = document.querySelectorAll("[data-section]");
+
+      let bestSection = null;
+      let bestRatio = 0;
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const visibleHeight = Math.max(
+          0,
+          Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0)
+        );
+        const sectionRatio = rect.height > 0 ? visibleHeight / rect.height : 0;
+        const viewportRatio =
+          viewportHeight > 0 ? visibleHeight / viewportHeight : 0;
+
+        if (sectionRatio > 0.5 || viewportRatio > 0.5) {
+          const score = Math.max(sectionRatio, viewportRatio);
+          if (score > bestRatio) {
+            bestRatio = score;
+            bestSection = section.getAttribute("data-section");
+          }
+        }
+      });
+
+      if (bestSection) {
+        setActiveSection(bestSection === "home" ? "" : bestSection);
+      }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   const navItems = [
