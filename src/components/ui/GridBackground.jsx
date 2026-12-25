@@ -178,34 +178,15 @@ export default function GridBackground() {
     };
 
     const resize = () => {
-      const parent = canvas.parentElement;
-
-      if (parent) {
-        canvas.width = Math.max(
-          parent.offsetWidth,
-          parent.scrollWidth,
-          window.innerWidth
-        );
-        canvas.height = Math.max(parent.offsetHeight, parent.scrollHeight);
-      } else {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
       buildGrid();
     };
 
     resize();
     window.addEventListener("resize", resize);
 
-    let resizeObserver;
-    if (canvas.parentElement) {
-      resizeObserver = new ResizeObserver(() => {
-        resize();
-      });
-      resizeObserver.observe(canvas.parentElement);
-    }
-
+    let animationFrameId;
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -216,16 +197,15 @@ export default function GridBackground() {
         n.draw();
       });
 
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
     };
 
     animate();
 
     return () => {
+      cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", resize);
       window.removeEventListener("resize", checkMobile);
-
-      if (resizeObserver) resizeObserver.disconnect();
 
       if (!isMobile) {
         window.removeEventListener("mousemove", handlePointerMove);
@@ -237,8 +217,7 @@ export default function GridBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 z-0 pointer-events-none"
-      style={{ pointerEvents: "auto" }}
+      className="fixed inset-0 z-0 pointer-events-none"
     />
   );
 }

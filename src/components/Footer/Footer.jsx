@@ -1,10 +1,9 @@
 import React from "react";
-import GridBackground from "../ui/GridBackground";
 import { Mail, MapPin, Send, Linkedin, Instagram } from "lucide-react";
 
 function Footer() {
   return (
-    <footer className="relative bg-gradient-to-b from-[#020617] via-[#020b1f] to-black text-white px-6 py-16 overflow-hidden">
+    <footer className="relative text-white px-6 py-16 overflow-hidden">
 
       <div className="absolute top-0 left-0 w-full h-[2px] 
         bg-gradient-to-r from-transparent via-cyan-400 to-transparent 
@@ -17,9 +16,6 @@ function Footer() {
       <div className="absolute top-0 left-0 w-full h-[2px] overflow-hidden">
         <div className="w-40 h-full bg-cyan-400 blur-sm animate-topBeam"></div>
       </div>
-
-      <GridBackground />
-      <div className="absolute inset-0 bg-black/70"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-3 gap-12">
 

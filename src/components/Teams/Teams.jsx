@@ -1,5 +1,4 @@
 import React from "react";
-import GridBackground from "../ui/GridBackground";
 
 function Team() {
   const teamMembers = [
@@ -26,11 +25,7 @@ function Team() {
   ];
 
   return (
-    <section className="relative min-h-screen bg-gradient-to-b from-black via-[#020617] to-black py-20 px-6 overflow-hidden">
-
-      {/* BACKGROUND */}
-      <GridBackground />
-      <div className="absolute inset-0 bg-black/70"></div>
+    <section className="relative min-h-screen py-20 px-6 overflow-hidden">
 
       {/* HEADING */}
       <div className="text-center mb-16 relative z-10">

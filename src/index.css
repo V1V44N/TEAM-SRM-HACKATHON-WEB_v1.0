@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 body {
-  @apply bg-gradient-to-b from-[#0a0515] via-[#150828] to-[#05030f] text-[#ededed];
+  @apply bg-black text-[#ededed];
   position: relative;
 }
 
@@ -15,25 +15,7 @@ body::before {
   inset: 0;
   background:
     /* Noise texture */
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"),
-    /* Purple glow top */
-    radial-gradient(
-      ellipse 80% 50% at 50% 0%,
-      rgba(138, 43, 226, 0.4),
-      transparent 70%
-    ),
-    /* Magenta/pink glow center */
-    radial-gradient(
-      ellipse 70% 70% at 70% 40%,
-      rgba(6, 18, 156, 0.3),
-      transparent 60%
-    ),
-    /* Deep purple accent bottom-left */
-    radial-gradient(
-      ellipse 60% 50% at 20% 80%,
-      rgba(46, 4, 211, 0.35),
-      transparent 50%
-    );
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: -1;
 }

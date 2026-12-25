@@ -1,13 +1,6 @@
 const Contact = () => {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-black">
-
-      <div className="absolute inset-0 
-        bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.25),transparent_40%),
-             radial-gradient(circle_at_70%_60%,rgba(34,211,238,0.2),transparent_40%)]">
-      </div>
-
-      <div className="absolute inset-0 opacity-[0.04] bg-[url('/noise.png')]"></div>
+    <section className="relative min-h-screen overflow-hidden">
 
       <div className="relative z-10 px-6 md:px-12 lg:px-20 py-24">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">

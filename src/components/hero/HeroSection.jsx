@@ -1,11 +1,6 @@
-import GridBackground from "../ui/GridBackground";
-
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-blue-950 via-slate-900 to-black">
-
-      {/* GRID BACKGROUND */}
-      <GridBackground />
+    <section className="relative min-h-screen overflow-hidden">
 
       <div className="relative z-10 flex min-h-screen items-center justify-center px-6 md:px-12 lg:px-20">
         <div className="max-w-5xl w-full text-center space-y-8">

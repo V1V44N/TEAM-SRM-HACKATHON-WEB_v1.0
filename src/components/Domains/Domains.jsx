@@ -1,5 +1,4 @@
 import React from "react";
-import GridBackground from "../ui/GridBackground";
 
 const domains = [
   { title: "Tech",  desc: "Build powerful applications and systems." },
@@ -14,18 +13,8 @@ const domains = [
 
 function Domains() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-black via-[#020617] to-black py-20 px-6">
+    <section className="relative min-h-screen overflow-hidden py-20 px-6">
 
-      {/* GRID BACKGROUND */}
-      <GridBackground />
-
-     
-      <div className="absolute inset-0 bg-black/70"></div>
-
-   
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(0,150,255,0.08),transparent_40%)]"></div>
-
-     
       <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-cyan-400/20 blur-sm"></div>
 
       <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-beam"></div>

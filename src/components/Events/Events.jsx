@@ -1,5 +1,4 @@
 import React from "react";
-import GridBackground from "../ui/GridBackground";
 
 import ideaImg from "./idea.jpg";
 import semiImg from "./semi.jpg";
@@ -34,12 +33,8 @@ const events = [
 
 function Events() {
   return (
-    <section className="relative min-h-screen bg-black py-20 px-6 overflow-hidden">
+    <section className="relative min-h-screen py-20 px-6 overflow-hidden">
 
-      <GridBackground />
-      <div className="absolute inset-0 bg-black/80"></div>
-
-  
       <div className="text-center mb-20 relative z-10">
         <h2 className="text-4xl md:text-5xl font-bold text-white">
           Our <span className="text-cyan-400">Events</span>
