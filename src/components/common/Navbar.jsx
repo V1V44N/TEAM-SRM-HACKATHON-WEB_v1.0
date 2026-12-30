@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import logoImage from "../../assets/images/hack-logo.png";
 
 const Navbar = () => {
@@ -81,14 +82,18 @@ const Navbar = () => {
       }`}
     >
       <div
-        className={`mx-4 md:mx-8 lg:mx-12 rounded-2xl transition-all duration-300 ${
-          scrolled
-            ? "backdrop-blur-xl bg-blue-950/80 shadow-2xl shadow-blue-500/20 border border-blue-500/20"
-            : "backdrop-blur-lg bg-blue-950/60 shadow-xl border border-blue-500/10"
+        className={`group/nav relative mx-4 md:mx-8 lg:mx-12 rounded-2xl border transition-all duration-300 ${
+          menuOpen
+            ? "backdrop-blur-xl bg-blue-950/80 shadow-2xl shadow-blue-500/20 border-blue-500/20"
+            : "bg-transparent border-transparent shadow-none hover:backdrop-blur-xl hover:bg-blue-950/80 hover:shadow-2xl hover:shadow-blue-500/20 hover:border-blue-500/20"
         }`}
       >
         {/* Glow Border */}
-        <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/20 via-cyan-500/20 to-blue-400/20 opacity-40 blur-md"></div>
+        <div
+          className={`absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/20 via-cyan-500/20 to-blue-400/20 blur-md transition-opacity duration-300 pointer-events-none ${
+            menuOpen ? "opacity-40" : "opacity-0 group-hover/nav:opacity-40"
+          }`}
+        ></div>
 
         <div className="relative flex items-center justify-between px-6 md:px-10 py-4">
 
@@ -126,19 +131,21 @@ const Navbar = () => {
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item)}
-                className={`relative px-5 py-2 rounded-xl font-semibold transition-all duration-300 group ${
+                className={`relative px-5 py-2 rounded-xl font-semibold transition-colors duration-300 group ${
                   activeSection === item.id
                     ? "text-white"
                     : "text-gray-300 hover:text-white"
                 }`}
               >
-                <span
-                  className={`absolute inset-0 rounded-xl transition-all duration-300 ${
-                    activeSection === item.id
-                      ? "bg-gradient-to-r from-blue-500 to-cyan-400 shadow-lg shadow-blue-500/40"
-                      : "bg-white/5 opacity-0 group-hover:opacity-100"
-                  }`}
-                ></span>
+                {activeSection === item.id ? (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 shadow-lg shadow-blue-500/40"
+                  />
+                ) : (
+                  <span className="absolute inset-0 rounded-xl bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                )}
 
                 <span className="relative z-10">{item.label}</span>
               </button>
@@ -177,11 +184,11 @@ const Navbar = () => {
                 key={item.id}
                 onClick={() => handleNavClick(item)}
                 className={`
-                  block w-full text-left px-4 py-3 rounded-xl font-bold
-                  transition-all duration-300 transform
+                  relative block w-full text-left px-4 py-3 rounded-xl font-bold
+                  transition-colors duration-300 transform
                   ${
                     activeSection === item.id
-                      ? "bg-gradient-to-r from-blue-500 to-cyan-950 text-white shadow-lg shadow-blue-500/30"
+                      ? "text-white"
                       : "text-gray-300 hover:text-white hover:bg-white/10"
                   }
                 `}
@@ -192,7 +199,14 @@ const Navbar = () => {
                     : "none",
                 }}
               >
-                {item.label}
+                {activeSection === item.id && (
+                  <motion.span
+                    layoutId="activeNavPillMobile"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 shadow-lg shadow-blue-500/30"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
               </button>
             ))}
           </div>
