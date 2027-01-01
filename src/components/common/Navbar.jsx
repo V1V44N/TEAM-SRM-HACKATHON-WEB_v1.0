@@ -118,9 +118,9 @@ const Navbar = () => {
             </div>
 
             <h1 className="text-white font-extrabold tracking-wider text-base md:text-lg">
-              TEAM SRM{" "}
+              
               <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
-                HACKATHON
+                SRM HACKATHON
               </span>
             </h1>
           </div>
